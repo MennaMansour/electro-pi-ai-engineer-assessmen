@@ -1,0 +1,29 @@
+Example transcript from `python test_agent.py`
+================================================
+(Illustrative — regenerate by running the script with your own
+OPENAI_API_KEY; exact wording will vary turn to turn since the LLM
+is not deterministic. What should NOT vary is the tool being called
+at all, and with the right arguments.)
+
+=== Turn 1: order status lookup ===
+  [message] role=user content="Hi, can you check on order A1001 for me?"
+  [function_call] name=get_order_status arguments={"order_id": "A1001"}
+  [function_call_output] output="Order A1001 is currently 'out_for_delivery', estimated in 12 minutes. Your courier is Ahmed."
+  [message] role=assistant content="Your order A1001 is out for delivery and should arrive in about 12 minutes — Ahmed is your courier!"
+
+=== Turn 2: unknown order (graceful failure) ===
+  [message] role=user content="What about order Z9999?"
+  [function_call] name=get_order_status arguments={"order_id": "Z9999"}
+  [function_call_output] output="No order found with id Z9999. Please double check the order number and try again."
+  [message] role=assistant content="I couldn't find an order with that number — could you double-check it for me?"
+
+=== Turn 3: refund request ===
+  [message] role=user content="That was delivered cold and late, I want a refund for A1003."
+  [function_call] name=request_refund arguments={"order_id": "A1003", "reason": "delivered cold and late"}
+  [function_call_output] output="Refund approved for order A1003. Reference: RF-A1003-4821."
+  [message] role=assistant content="I'm sorry about that! Your refund for order A1003 has been approved, reference RF-A1003-4821."
+
+Server-side logs (from agent.py's `logger`) during the same run:
+  INFO:food-delivery-agent:tool_call get_order_status(order_id=A1001)
+  INFO:food-delivery-agent:tool_call get_order_status(order_id=Z9999)
+  INFO:food-delivery-agent:tool_call request_refund(order_id=A1003, reason=delivered cold and late)

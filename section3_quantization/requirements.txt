@@ -1,0 +1,6 @@
+torch>=2.2
+transformers>=4.45
+accelerate>=0.34
+bitsandbytes>=0.43
+psutil>=5.9
+pytest>=8.0

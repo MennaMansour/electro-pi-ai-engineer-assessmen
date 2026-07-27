@@ -1,0 +1,13 @@
+langchain-core>=0.3
+langchain-text-splitters>=0.3
+langchain-openai>=0.2
+langchain-qdrant>=0.2
+qdrant-client>=1.9
+rank_bm25>=0.2
+cohere>=5.5
+pydantic>=2.7
+pydantic-settings>=2.3
+scikit-learn>=1.4
+numpy>=1.26
+python-dotenv>=1.0
+pytest>=8.0
